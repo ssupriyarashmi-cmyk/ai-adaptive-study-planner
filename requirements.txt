@@ -1,0 +1,1 @@
+# Study Planner uses Python's standard library only (no external pip packages required).
