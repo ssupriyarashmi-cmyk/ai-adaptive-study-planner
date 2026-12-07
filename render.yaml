@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: study-planner
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    disk:
+      name: study-planner-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: STUDY_PLANNER_DB
+        value: /var/data/study_planner.db
+      - key: PYTHON_VERSION
+        value: 3.12.8
